@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buying-Intent Lead Radar — Find Reddit &amp; HN Buyers Asking for Alternatives</title>
+  <meta name="description" content="Surface high-intent B2B buyers on Hacker News and Reddit actively asking for tool alternatives or complaining about competitor pricing." />
+  <meta property="og:title" content="Buying-Intent Lead Radar for SaaS Founders" />
+  <meta property="og:description" content="Find warm SaaS buyers actively asking for alternatives on Reddit and Hacker News." />
+  <meta property="og:type" content="website" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0f19; color: #f8fafc; min-height: 100vh; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px; }
+    .badge { display: inline-block; background: rgba(99, 102, 241, 0.16); color: #a5b4fc; border: 1px solid rgba(129, 140, 248, 0.35); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: 36px; line-height: 1.2; margin-bottom: 12px; }
+    .sub { color: #94a3b8; font-size: 16px; margin-bottom: 26px; max-width: 700px; line-height: 1.5; }
+    .row { display: flex; gap: 10px; margin-bottom: 22px; }
+    input { flex: 1; background: #111827; border: 1px solid #334155; color: #fff; padding: 14px 16px; border-radius: 10px; font-size: 15px; outline: none; }
+    button { background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; border: none; padding: 14px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-outline { background: #1e293b; border: 1px solid #334155; padding: 10px 16px; font-size: 13px; }
+    .bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .lead { background: #111827; border: 1px solid #1e293b; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+    .lead-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .score { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .meta { font-size: 12px; color: #64748b; margin-top: 6px; display: flex; gap: 12px; flex-wrap: wrap; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .paywall { margin-top: 20px; background: #111827; border: 1px solid #6366f1; border-radius: 14px; padding: 24px; text-align: center; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Live Social Intent Radar • Hacker News &amp; Reddit</span>
+    <h1>Catch Buyers Actively Asking for Alternatives to Your Competitors</h1>
+    <p class="sub">Enter any competitor or niche (e.g. <strong>Zapier</strong>, <strong>Notion</strong>, <strong>HubSpot</strong>, <strong>Shopify</strong>) to surface real threads where founders are complaining about price or asking for tool recommendations.</p>
+
+    <div class="row">
+      <input id="kwInput" type="text" placeholder="Competitor or niche keyword (e.g. Zapier)" value="Zapier" />
+      <button id="scanBtn">Find Warm Leads</button>
+    </div>
+
+    <div id="resultBox" class="hidden">
+      <div class="bar">
+        <div id="summaryText"></div>
+        <button id="csvBtn" class="btn-outline">Export CSV (Pro)</button>
+      </div>
+      <div id="leadList"></div>
+      <div id="paywall" class="paywall hidden">
+        <h3>Unlock All Warm Leads + CSV Export ($49 Lifetime)</h3>
+        <p id="paywallText" style="color:#94a3b8;margin:8px 0 16px;"></p>
+        <a href="https://6752433363931.gumroad.com/l/buying-intent-radar-pro" target="_blank" style="display:inline-block;background:#6366f1;color:#fff;padding:12px 24px;border-radius:8px;font-weight:700;">Get Lifetime License ($49) &rarr;</a>
+        <div class="row" style="max-width:460px;margin:14px auto 0;">
+          <input id="keyInput" type="text" placeholder="Paste Gumroad License Key" />
+          <button id="unlockBtn">Unlock</button>
+        </div>
+      </div>
+
+      <div class="lead" style="margin-top:20px;border-color:#334155;">
+        <div class="lead-top">
+          <div>
+            <div style="font-size:11px;color:#a5b4fc;font-weight:700;margin-bottom:4px;">TIER 3 • AUTOMATE &amp; SCALE OUTBOUND ($299+ PIPELINE SETUP)</div>
+            <strong>Want Daily Automated Warm Leads Pushed Straight to Your Slack / CRM?</strong>
+          </div>
+          <a href="https://apify.com/lone_dada/website-contact-pixel-enricher" target="_blank" style="background:#1e293b;border:1px solid #475569;color:#f8fafc;padding:9px 14px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;">Explore Apify Stack &rarr;</a>
+        </div>
+        <p style="font-size:13px;color:#94a3b8;line-height:1.5;margin-top:6px;">Pair this radar with our Apify automation suite (<a href="https://apify.com/lone_dada/website-contact-pixel-enricher" target="_blank">Contact &amp; Ad-Pixel Enricher</a> + <a href="https://apify.com/lone_dada/hn-saas-launch-monitor" target="_blank">HN SaaS Launch Monitor</a>) or book a custom n8n + Clay outbound pipeline setup ($299 one-time).</p>
+      </div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
